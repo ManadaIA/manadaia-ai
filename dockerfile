@@ -7,7 +7,7 @@ RUN go mod download
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux go build -o api-ia ./cmd/api/main.go
+RUN CGO_ENABLED=0 GOOS=linux go build -o api-manadaia-ai ./cmd/app/main.go
 
 FROM alpine:latest
 
@@ -15,7 +15,7 @@ WORKDIR /app
 
 RUN apk --no-cache add ca-certificates
 
-COPY --from=builder /app/api-ia .
+COPY --from=builder /app/api-manadaia-ai .
 
 EXPOSE 8080
 
