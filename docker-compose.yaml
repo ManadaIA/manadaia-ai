@@ -1,0 +1,12 @@
+version '3.8'
+
+services:
+  api-manadaia-ai-go:
+    build .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - DB_SOURCE=${DB_SOURCE}
+      - BACKEND_API_KEY=${BACKEND_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
