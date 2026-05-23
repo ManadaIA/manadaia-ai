@@ -1,2 +1,4 @@
 .allai/
 .env
+
+.DS_Store
